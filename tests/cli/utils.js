@@ -45,7 +45,7 @@ exports.createRepoYaml = (configuration) => {
 	shelljs.echo(YAML.dump(configuration)).to('repo.yml');
 };
 
-exports.callBalenaVersionist = (opts = {}) => {
+exports.callBalenaVersionist = (opts = {}, execOpts = {}) => {
 	const cliPath = path.join(__dirname, '..', '..', 'bin', 'cli.js');
 
 	const configString = Object.entries(opts).reduce(function (
@@ -60,7 +60,7 @@ exports.callBalenaVersionist = (opts = {}) => {
 		return result;
 	},
 	'');
-	return shelljs.exec(`node ${cliPath}${configString}`);
+	return shelljs.exec(`node ${cliPath}${configString}`, execOpts);
 };
 
 const DATE_REGEXP = /^## \(([12]\d{3}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]))\)/;
